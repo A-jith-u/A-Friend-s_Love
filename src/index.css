@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dreamy Lavender Theme */
+    --background: 270 30% 6%;
+    --foreground: 270 20% 95%;
+    
+    --card: 270 25% 10%;
+    --card-foreground: 270 20% 95%;
+    
+    --popover: 270 25% 10%;
+    --popover-foreground: 270 20% 95%;
+    
+    --primary: 270 70% 70%;
+    --primary-foreground: 270 30% 5%;
+    --primary-glow: 270 80% 75%;
+    
+    --secondary: 270 30% 15%;
+    --secondary-foreground: 270 20% 95%;
+    
+    --muted: 270 20% 14%;
+    --muted-foreground: 270 15% 55%;
+    
+    --accent: 45 70% 70%;
+    --accent-foreground: 45 90% 10%;
+    --accent-glow: 45 75% 75%;
+    
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 270 20% 20%;
+    --input: 270 20% 20%;
+    --ring: 270 70% 70%;
+    
+    /* Dreamy Lavender Colors */
+    --lavender: 270 70% 70%;
+    --lavender-foreground: 270 30% 5%;
+    --lavender-glow: 280 80% 80%;
+    
+    --lilac: 280 60% 75%;
+    --lilac-foreground: 280 30% 10%;
+    
+    --violet: 280 50% 40%;
+    --violet-foreground: 280 20% 95%;
+    
+    --moonlight: 45 60% 85%;
+    --moonlight-foreground: 45 40% 15%;
+    
+    --stardust: 220 60% 80%;
+    --stardust-foreground: 220 30% 15%;
+    
+    --cream: 40 40% 92%;
+    --cream-foreground: 270 30% 15%;
+    
+    /* Legacy colors mapped to new theme */
+    --rose: 270 70% 70%;
+    --rose-foreground: 270 30% 5%;
+    --rose-glow: 270 80% 80%;
+    
+    --gold: 45 70% 70%;
+    --gold-foreground: 45 90% 10%;
+    --gold-glow: 45 75% 75%;
+    
+    --blush: 280 60% 80%;
+    --blush-foreground: 280 30% 15%;
+    
+    --wine: 280 40% 25%;
+    --wine-foreground: 280 20% 95%;
+    
+    --radius: 1rem;
+    
+    /* Gradients */
+    --gradient-romantic: linear-gradient(135deg, hsl(270 70% 70% / 0.2), hsl(280 60% 75% / 0.15), hsl(45 70% 70% / 0.1));
+    --gradient-rose: linear-gradient(135deg, hsl(270 70% 70%), hsl(280 60% 75%));
+    --gradient-gold: linear-gradient(135deg, hsl(45 70% 70%), hsl(45 75% 80%));
+    --gradient-card: linear-gradient(145deg, hsl(270 25% 12%), hsl(270 25% 8%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(270 70% 70% / 0.15), transparent 50%),
+                     radial-gradient(ellipse at bottom right, hsl(280 60% 75% / 0.1), transparent 50%),
+                     radial-gradient(ellipse at bottom left, hsl(45 70% 70% / 0.05), transparent 40%);
+    --gradient-dreamy: linear-gradient(135deg, hsl(270 70% 70% / 0.3), hsl(280 60% 75% / 0.2), hsl(220 60% 80% / 0.15));
+    
+    /* Shadows */
+    --shadow-romantic: 0 4px 30px hsl(270 70% 70% / 0.25);
+    --shadow-gold: 0 4px 30px hsl(45 70% 70% / 0.3);
+    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 40px hsl(270 70% 70% / 0.4);
+    --shadow-dreamy: 0 8px 40px hsl(270 70% 70% / 0.3), 0 4px 20px hsl(280 60% 75% / 0.2);
+    
+    /* Sidebar */
+    --sidebar-background: 270 25% 10%;
+    --sidebar-foreground: 270 20% 95%;
+    --sidebar-primary: 270 70% 70%;
+    --sidebar-primary-foreground: 270 30% 5%;
+    --sidebar-accent: 270 30% 15%;
+    --sidebar-accent-foreground: 270 20% 95%;
+    --sidebar-border: 270 20% 20%;
+    --sidebar-ring: 270 70% 70%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Cormorant Garamond', serif;
+    background-image: var(--gradient-hero);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  /* Dreamy text styles */
+  .text-romantic-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(270 70% 70%), hsl(280 60% 75%), hsl(45 70% 70%));
+  }
+  
+  .text-gold-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(45 70% 70%), hsl(45 75% 80%));
+  }
+  
+  .text-lavender-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(270 70% 70%), hsl(280 80% 80%));
+  }
+  
+  /* Dreamy glow effects */
+  .glow-rose {
+    box-shadow: 0 0 30px hsl(270 70% 70% / 0.4), 0 0 60px hsl(270 70% 70% / 0.2);
+  }
+  
+  .glow-lavender {
+    box-shadow: 0 0 30px hsl(270 70% 70% / 0.4), 0 0 60px hsl(280 60% 75% / 0.2);
+  }
+  
+  .glow-gold {
+    box-shadow: 0 0 30px hsl(45 70% 70% / 0.4), 0 0 60px hsl(45 70% 70% / 0.2);
+  }
+  
+  .glow-soft {
+    box-shadow: 0 0 40px hsl(270 70% 70% / 0.2);
+  }
+  
+  /* Glass morphism */
+  .glass {
+    @apply backdrop-blur-xl;
+    background: hsl(270 25% 10% / 0.7);
+    border: 1px solid hsl(270 20% 30% / 0.3);
+  }
+  
+  .glass-rose {
+    @apply backdrop-blur-xl;
+    background: hsl(270 70% 70% / 0.1);
+    border: 1px solid hsl(270 70% 70% / 0.2);
+  }
+  
+  .glass-lavender {
+    @apply backdrop-blur-xl;
+    background: hsl(270 70% 70% / 0.08);
+    border: 1px solid hsl(270 70% 70% / 0.15);
+  }
+  
+  /* Romantic card styles */
+  .romantic-card {
+    @apply rounded-2xl p-6;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(270 20% 22% / 0.5);
+    transition: all 0.3s ease;
+  }
+  
+  .romantic-card:hover {
+    box-shadow: var(--shadow-romantic);
+    border-color: hsl(270 70% 70% / 0.3);
+  }
+  
+  /* Stars pattern */
+  .stars-pattern {
+    background-image: 
+      radial-gradient(2px 2px at 20% 30%, hsl(270 70% 80% / 0.3), transparent),
+      radial-gradient(2px 2px at 40% 70%, hsl(280 60% 75% / 0.2), transparent),
+      radial-gradient(1px 1px at 60% 20%, hsl(45 70% 80% / 0.3), transparent),
+      radial-gradient(2px 2px at 80% 50%, hsl(270 70% 80% / 0.2), transparent),
+      radial-gradient(1px 1px at 10% 80%, hsl(220 60% 80% / 0.3), transparent);
+  }
+  
+  /* Sparkle effect */
+  .sparkle {
+    position: relative;
+  }
+  
+  .sparkle::before,
+  .sparkle::after {
+    content: '✨';
+    position: absolute;
+    animation: sparkle-float 3s ease-in-out infinite;
+  }
+  
+  .sparkle::before {
+    top: -10px;
+    left: -10px;
+    animation-delay: 0s;
+  }
+  
+  .sparkle::after {
+    bottom: -10px;
+    right: -10px;
+    animation-delay: 1.5s;
+  }
+  
+  @keyframes sparkle-float {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
+    50% { opacity: 1; transform: translateY(-10px) scale(1); }
+  }
+  
+  /* Heart beat animation */
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.15); }
+  }
+  
+  .heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  
+  /* Shimmer effect */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(270 70% 70% / 0) 0%,
+      hsl(270 70% 70% / 0.3) 50%,
+      hsl(270 70% 70% / 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  
+  /* Scroll indicator */
+  @keyframes scroll-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+  
+  .scroll-indicator {
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+  
+  /* Floating animation */
+  @keyframes float-gentle {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+  }
+  
+  .float-gentle {
+    animation: float-gentle 6s ease-in-out infinite;
+  }
+  
+  /* Twinkle animation for stars */
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  
+  .twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(270 25% 8%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(270 70% 70% / 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(270 70% 70% / 0.7);
+}
+
+/* Canvas container for 3D */
+.canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.canvas-container canvas {
+  pointer-events: auto;
+}
